@@ -8,6 +8,7 @@
 - Preserve purchase choices, local histories and confirmed external order receipts.
 - Show the installed version, download updates in the background and offer an explicit install/restart action.
 - Read the packaged release notes from the application's update window.
+- Run on .NET 11 with updated desktop, SQLite and SQL Server libraries.
 
 ## Release notes
 

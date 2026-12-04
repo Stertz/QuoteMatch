@@ -207,7 +207,7 @@ public sealed class PurchasePreparationTests : IDisposable
                 demand!.AsObject().Remove("Origin"); demand.AsObject().Remove("Sources");
             }
             await using ImportDbContext context = new(new DbContextOptionsBuilder<ImportDbContext>().UseSqlite(ConnectionString()).Options);
-            await context.Database.ExecuteSqlInterpolatedAsync($"INSERT INTO AnalysisRevisions (QuotationId, Version, InputsRevision, CreatedAtUtc, DataJson) VALUES ({quote.Id}, {state.Version}, {state.InputsRevision}, {state.CreatedAtUtc}, {json.ToJsonString()})", Token);
+            await context.Database.ExecuteSqlAsync($"INSERT INTO AnalysisRevisions (QuotationId, Version, InputsRevision, CreatedAtUtc, DataJson) VALUES ({quote.Id}, {state.Version}, {state.InputsRevision}, {state.CreatedAtUtc}, {json.ToJsonString()})", Token);
             return (store, seed with { Quotation = quote, State = state });
         }
         AnalysisInput loaded = await store.GetAnalysisInputAsync(quote.Id, Token);

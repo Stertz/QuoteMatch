@@ -66,7 +66,7 @@ public sealed class QuotationPersistenceTests : IDisposable
             string initialId = context.GetService<IMigrationsAssembly>().Migrations.Keys.Single(id => id.EndsWith("InitialImportStorage", StringComparison.Ordinal));
             string initialName = context.GetService<IMigrationsIdGenerator>().GetName(initialId);
             await context.GetService<IMigrator>().MigrateAsync(initialName, Token);
-            await context.Database.ExecuteSqlInterpolatedAsync($"INSERT INTO Proposals (Id, CreatedAtUtc, FileName, SupplierName, TemplateName, ItemCount, ReportedItemTotalText, SourceSha256, DataJson, OriginalPdf) VALUES ({original.Id}, {original.CreatedAtUtc}, {original.FileName}, {original.Template.SupplierName}, {original.Template.Name}, {0}, {"0"}, {original.SourceSha256}, {json}, {bytes})", Token);
+            await context.Database.ExecuteSqlAsync($"INSERT INTO Proposals (Id, CreatedAtUtc, FileName, SupplierName, TemplateName, ItemCount, ReportedItemTotalText, SourceSha256, DataJson, OriginalPdf) VALUES ({original.Id}, {original.CreatedAtUtc}, {original.FileName}, {original.Template.SupplierName}, {original.Template.Name}, {0}, {"0"}, {original.SourceSha256}, {json}, {bytes})", Token);
         }
         SqliteImportStore store = new(_directory); await store.InitializeAsync(Token);
         Assert.Single(Directory.GetFiles(Path.Combine(_directory, "backups"), "*.db"));

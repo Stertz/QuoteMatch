@@ -51,17 +51,17 @@ public sealed class QuotationInputMigrationTests : IDisposable
         await using (ImportDbContext context = new(Options))
         {
             await context.GetService<IMigrator>().MigrateAsync("PurchaseOrderWorkspaces", Token);
-            await context.Database.ExecuteSqlInterpolatedAsync($"INSERT INTO Quotations (Id, Name, Notes, CreatedAtUtc, UpdatedAtUtc, State, Revision) VALUES ({quotation.Id}, {quotation.Name}, {quotation.Notes}, {Now}, {Now}, {(int)quotation.State}, {quotation.Revision})", Token);
-            await context.Database.ExecuteSqlInterpolatedAsync($"INSERT INTO TemplateVersions (Id, Version, Name, DataJson) VALUES ({template.Id}, {1}, {template.Name}, {LegacyJson(template)})", Token);
-            await context.Database.ExecuteSqlInterpolatedAsync($"INSERT INTO Proposals (Id, CreatedAtUtc, FileName, SupplierName, TemplateName, ItemCount, ReportedItemTotalText, SourceSha256, DataJson, OriginalPdf, QuotationId) VALUES ({proposal.Id}, {Now}, {proposal.FileName}, {template.SupplierName}, {template.Name}, {1}, {"400.246913578"}, {proposal.SourceSha256}, {LegacyJson(proposal)}, {new byte[] { 1, 2, 3, 4 }}, {quotation.Id})", Token);
+            await context.Database.ExecuteSqlAsync($"INSERT INTO Quotations (Id, Name, Notes, CreatedAtUtc, UpdatedAtUtc, State, Revision) VALUES ({quotation.Id}, {quotation.Name}, {quotation.Notes}, {Now}, {Now}, {(int)quotation.State}, {quotation.Revision})", Token);
+            await context.Database.ExecuteSqlAsync($"INSERT INTO TemplateVersions (Id, Version, Name, DataJson) VALUES ({template.Id}, {1}, {template.Name}, {LegacyJson(template)})", Token);
+            await context.Database.ExecuteSqlAsync($"INSERT INTO Proposals (Id, CreatedAtUtc, FileName, SupplierName, TemplateName, ItemCount, ReportedItemTotalText, SourceSha256, DataJson, OriginalPdf, QuotationId) VALUES ({proposal.Id}, {Now}, {proposal.FileName}, {template.SupplierName}, {template.Name}, {1}, {"400.246913578"}, {proposal.SourceSha256}, {LegacyJson(proposal)}, {new byte[] { 1, 2, 3, 4 }}, {quotation.Id})", Token);
             foreach (var analysis in new[] { firstAnalysis, latestAnalysis })
-                await context.Database.ExecuteSqlInterpolatedAsync($"INSERT INTO AnalysisRevisions (QuotationId, Version, InputsRevision, CreatedAtUtc, DataJson) VALUES ({quotation.Id}, {analysis.Version}, {4}, {Now}, {LegacyJson(analysis)})", Token);
+                await context.Database.ExecuteSqlAsync($"INSERT INTO AnalysisRevisions (QuotationId, Version, InputsRevision, CreatedAtUtc, DataJson) VALUES ({quotation.Id}, {analysis.Version}, {4}, {Now}, {LegacyJson(analysis)})", Token);
             foreach (var purchase in new[] { firstPurchase, latestPurchase })
-                await context.Database.ExecuteSqlInterpolatedAsync($"INSERT INTO PurchasePreparations (QuotationId, Version, DataJson) VALUES ({quotation.Id}, {purchase.Version}, {LegacyJson(purchase)})", Token);
-            await context.Database.ExecuteSqlInterpolatedAsync($"INSERT INTO ProductMappingRevisions (CatalogIdentity, SourceKey, Version, DataJson) VALUES ({product.CatalogIdentity}, {mapping.Source.Key}, {1}, {LegacyJson(mapping)})", Token);
-            await context.Database.ExecuteSqlInterpolatedAsync($"INSERT INTO OrderReconciliations (QuotationId, ProposalId, Version, DataJson) VALUES ({quotation.Id}, {proposal.Id}, {1}, {LegacyJson(reconciliation)})", Token);
-            await context.Database.ExecuteSqlInterpolatedAsync($"INSERT INTO OrderOperations (Id, QuotationId, State, CreatedAtUtc, DataJson, OrderId) VALUES ({plan.OperationId}, {quotation.Id}, {(int)OrderOperationState.Unknown}, {Now}, {LegacyJson(plan)}, {order.Header.Id})", Token);
-            await context.Database.ExecuteSqlInterpolatedAsync($"INSERT INTO Configuration (Key, DataJson) VALUES ({"erp"}, {"{\"Server\":\"synthetic-server\",\"Database\":\"synthetic-database\"}"})", Token);
+                await context.Database.ExecuteSqlAsync($"INSERT INTO PurchasePreparations (QuotationId, Version, DataJson) VALUES ({quotation.Id}, {purchase.Version}, {LegacyJson(purchase)})", Token);
+            await context.Database.ExecuteSqlAsync($"INSERT INTO ProductMappingRevisions (CatalogIdentity, SourceKey, Version, DataJson) VALUES ({product.CatalogIdentity}, {mapping.Source.Key}, {1}, {LegacyJson(mapping)})", Token);
+            await context.Database.ExecuteSqlAsync($"INSERT INTO OrderReconciliations (QuotationId, ProposalId, Version, DataJson) VALUES ({quotation.Id}, {proposal.Id}, {1}, {LegacyJson(reconciliation)})", Token);
+            await context.Database.ExecuteSqlAsync($"INSERT INTO OrderOperations (Id, QuotationId, State, CreatedAtUtc, DataJson, OrderId) VALUES ({plan.OperationId}, {quotation.Id}, {(int)OrderOperationState.Unknown}, {Now}, {LegacyJson(plan)}, {order.Header.Id})", Token);
+            await context.Database.ExecuteSqlAsync($"INSERT INTO Configuration (Key, DataJson) VALUES ({"erp"}, {"{\"Server\":\"synthetic-server\",\"Database\":\"synthetic-database\"}"})", Token);
             before = await ReadExistingRowsAsync(context);
         }
 
