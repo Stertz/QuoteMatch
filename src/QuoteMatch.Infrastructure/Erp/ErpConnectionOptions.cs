@@ -14,6 +14,8 @@ public static class ErpConnectionOptions
             IntegratedSecurity = config.Authentication == ErpAuthentication.Integrated,
             Encrypt = config.Encrypt,
             TrustServerCertificate = config.TrustServerCertificate,
+            // SqlClient 8 enables this by default and skips Named Pipes fallback for unprefixed remote hosts on Windows.
+            MultiSubnetFailover = false,
             ConnectTimeout = config.ConnectionTimeoutSeconds > 0 ? config.ConnectionTimeoutSeconds : 30,
             ApplicationName = "QuoteMatch",
             ApplicationIntent = ApplicationIntent.ReadOnly

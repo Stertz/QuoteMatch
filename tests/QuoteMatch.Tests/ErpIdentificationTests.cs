@@ -194,6 +194,17 @@ public sealed class ErpIdentificationTests
         Assert.Equal(30, options.ConnectTimeout);
     }
 
+    [Fact]
+    public void SharedConnectionOptions_KeepProtocolFallbackForUnprefixedServerNames()
+    {
+        ErpConfiguration configuration = new() { Server = @"synthetic-host\instance" };
+        var options = ErpConnectionOptions.Create(configuration, string.Empty);
+        Microsoft.Data.SqlClient.SqlConnectionStringBuilder parsed = new(options.ConnectionString);
+
+        Assert.Equal(@"synthetic-host\instance", parsed.DataSource);
+        Assert.False(parsed.MultiSubnetFailover);
+    }
+
     private sealed class Configuration(ErpConfiguration value) : IErpConfigurationRepository
     {
         public ErpConfiguration Value { get; set; } = value;
