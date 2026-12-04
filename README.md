@@ -7,7 +7,7 @@
   <a href="https://github.com/Stertz/QuoteMatch/actions/workflows/verify.yml"><img src="https://github.com/Stertz/QuoteMatch/actions/workflows/verify.yml/badge.svg" alt="Build and tests" /></a>
   <a href="https://github.com/Stertz/QuoteMatch/releases"><img src="https://img.shields.io/github/v/release/Stertz/QuoteMatch?label=release" alt="Latest release" /></a>
   <a href="https://github.com/Stertz/QuoteMatch/actions/workflows/verify.yml"><img src="https://img.shields.io/badge/Coverage-90.92%25-brightgreen" alt="Coverage 90.92%" /></a>
-  <a href="https://github.com/Stertz/QuoteMatch/actions/workflows/verify.yml"><img src="https://img.shields.io/badge/Core-87.62%25-brightgreen" alt="Core 87.62%" /></a>
+  <a href="https://github.com/Stertz/QuoteMatch/actions/workflows/verify.yml"><img src="https://img.shields.io/badge/Core-87.63%25-brightgreen" alt="Core 87.63%" /></a>
   <a href="https://dotnet.microsoft.com/"><img src="https://img.shields.io/badge/.NET-11.0-512BD4" alt=".NET 11.0" /></a>
   <a href="https://dotnet.microsoft.com/download"><img src="https://img.shields.io/badge/SDK-11.0.100-512BD4" alt="SDK 11.0.100" /></a>
   <a href="https://avaloniaui.net/"><img src="https://img.shields.io/badge/Avalonia-12.2.1-FF6600" alt="Avalonia 12.2.1" /></a>
